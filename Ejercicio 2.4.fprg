@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Ejercicio 2.4"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-23 07:20:31 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzA3OjA1OjAzIHAuwqBtLjszMzA4"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzA3OjIwOjMxIHAuwqBtLjsxOzM0MTQ="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Numero, Divisor" type="Integer" array="False" size=""/>
+            <declare name="EsPrimo" type="Boolean" array="False" size=""/>
+            <output expression="&quot;Ingrese un numero entero positivo mayor que 1&quot;" newline="True"/>
+            <input variable="Numero"/>
+            <while expression="Numero&lt;=1">
+                <output expression="&quot;Ingrese un numero valido&quot;" newline="True"/>
+                <input variable="Numero"/>
+            </while>
+            <assign variable="EsPrimo" expression="True"/>
+            <assign variable="Divisor" expression="2"/>
+            <while expression="Divisor&lt;=Numero/2 AND EsPrimo= True">
+                <if expression="Numero MOD Divisor=0">
+                    <then>
+                        <assign variable="EsPrimo" expression="False"/>
+                    </then>
+                    <else>
+                        <assign variable="Divisor" expression="Divisor+1"/>
+                    </else>
+                </if>
+            </while>
+            <if expression="EsPrimo=True">
+                <then>
+                    <output expression="&quot;Es Primo&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;No es primo&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

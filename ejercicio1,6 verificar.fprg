@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ejercicio1,6"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-23 08:45:52 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIxOzA5OjU3OjUwIHAuwqBtLjszMzE3"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzA4OjQ1OjUyIHAuwqBtLjszOzM0Mjc="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Pausa" type="String" array="False" size=""/>
+            <declare name="Nota1, Nota2, Nota3, Nota4, Nota5, Promedio, Menor, Mayor" type="Real" array="False" size=""/>
+            <output expression="&quot;Ingrese Nota1&quot;" newline="True"/>
+            <input variable="Nota1"/>
+            <if expression="Nota1&gt;=0 AND Nota1&lt;=100">
+                <then>
+                    <output expression="&quot;Ingrese Nota2&quot;" newline="True"/>
+                    <input variable="Nota2"/>
+                    <if expression="Nota2&gt;=0 AND Nota2&lt;=100">
+                        <then>
+                            <output expression="&quot;Ingrese Nota3&quot;" newline="True"/>
+                            <input variable="Nota3"/>
+                            <if expression="Nota3&gt;=0 AND Nota3&lt;=100">
+                                <then>
+                                    <output expression="&quot;Ingrese Nota4&quot;" newline="True"/>
+                                    <input variable="Nota4"/>
+                                    <if expression="Nota4&gt;=0 AND Nota4&lt;=100">
+                                        <then>
+                                            <output expression="&quot;Ingrese Nota5&quot;" newline="True"/>
+                                            <input variable="Nota5"/>
+                                            <if expression="Nota5&gt;=0 AND Nota5&lt;=100">
+                                                <then>
+                                                    <assign variable="Mayor" expression="Nota1"/>
+                                                    <assign variable="Menor" expression="Nota1"/>
+                                                    <if expression="Nota2&gt;Mayor">
+                                                        <then>
+                                                            <assign variable="Mayor" expression="Nota2"/>
+                                                        </then>
+                                                        <else>
+                                                            <if expression="Nota3&gt;Mayor">
+                                                                <then>
+                                                                    <assign variable="Mayor" expression="Nota3"/>
+                                                                </then>
+                                                                <else>
+                                                                    <if expression="Nota4&gt;Mayor">
+                                                                        <then>
+                                                                            <assign variable="Mayor" expression="Nota4"/>
+                                                                        </then>
+                                                                        <else>
+                                                                            <if expression="Nota5&gt;Mayor">
+                                                                                <then>
+                                                                                    <assign variable="Mayor" expression="Nota5"/>
+                                                                                </then>
+                                                                                <else/>
+                                                                            </if>
+                                                                            <assign variable="Menor" expression="Nota1"/>
+                                                                            <if expression="Nota2&lt;Menor">
+                                                                                <then>
+                                                                                    <assign variable="Menor" expression="Nota2"/>
+                                                                                </then>
+                                                                                <else>
+                                                                                    <if expression="Nota3&lt;Menor">
+                                                                                        <then>
+                                                                                            <assign variable="Menor" expression="Nota3"/>
+                                                                                        </then>
+                                                                                        <else>
+                                                                                            <if expression="Nota4&lt;Menor">
+                                                                                                <then>
+                                                                                                    <assign variable="Menor" expression="Nota4"/>
+                                                                                                </then>
+                                                                                                <else>
+                                                                                                    <if expression="Nota5&lt;Menor">
+                                                                                                        <then>
+                                                                                                            <assign variable="Menor" expression="Nota5"/>
+                                                                                                        </then>
+                                                                                                        <else/>
+                                                                                                    </if>
+                                                                                                </else>
+                                                                                            </if>
+                                                                                        </else>
+                                                                                    </if>
+                                                                                </else>
+                                                                            </if>
+                                                                        </else>
+                                                                    </if>
+                                                                </else>
+                                                            </if>
+                                                        </else>
+                                                    </if>
+                                                    <assign variable="Promedio" expression="(Nota1+Nota2+Nota3+Nota4+Nota5)/5"/>
+                                                    <output expression="&quot;El promedio es:&quot; &amp; Promedio" newline="True"/>
+                                                    <if expression="Promedio&gt;=60">
+                                                        <then>
+                                                            <output expression="&quot;Estado:Aprobo&quot;" newline="True"/>
+                                                        </then>
+                                                        <else>
+                                                            <output expression="&quot;Estado Reprobo&quot;" newline="True"/>
+                                                        </else>
+                                                    </if>
+                                                    <output expression="&quot;Nota mayor es:&quot; &amp; Mayor" newline="True"/>
+                                                    <output expression="&quot;Nota menor es:&quot; &amp; Menor" newline="True"/>
+                                                </then>
+                                                <else>
+                                                    <output expression="&quot;Nota Invalida&quot;" newline="True"/>
+                                                </else>
+                                            </if>
+                                        </then>
+                                        <else>
+                                            <output expression="&quot;Nota Invalida&quot;" newline="True"/>
+                                        </else>
+                                    </if>
+                                </then>
+                                <else>
+                                    <output expression="&quot;Nota Invalida&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </then>
+                        <else>
+                            <output expression="&quot;Nota Invalida&quot;" newline="True"/>
+                        </else>
+                    </if>
+                </then>
+                <else>
+                    <output expression="&quot;Nota Invalida&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="CLASIFICAR GTRIANGULO"/>
+        <attribute name="authors" value="rinco"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-21 09:22:07 p.&#160;m."/>
+        <attribute name="created" value="cmluY287Q0FSTE9UQTsyMDI2LTA3LTIxOzA1OjM2OjI5IHAu4oCvbS47MTA3NDE="/>
+        <attribute name="edited" value="cmluY287Q0FSTE9UQTsyMDI2LTA3LTIxOzA3OjQ1OjA4IHAu4oCvbS47MTsxMDg0OA=="/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIxOzA5OjIyOjA3IHAuwqBtLjsxOzM0MTk="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Lado1, Lado2, Lado3" type="Real" array="False" size=""/>
+            <output expression="&quot;Ingrese Lado1&quot;" newline="True"/>
+            <input variable="Lado1"/>
+            <output expression="&quot;Ingrese Lado2&quot;" newline="True"/>
+            <input variable="Lado2"/>
+            <output expression="&quot;Ingrese Lado3&quot;" newline="True"/>
+            <input variable="Lado3"/>
+            <if expression="(Lado1+Lado2&gt;Lado3) AND (Lado1+Lado3&gt;Lado2) AND (Lado2+Lado3&gt;Lado1)">
+                <then>
+                    <if expression="Lado1=Lado2 AND Lado2=Lado3">
+                        <then>
+                            <output expression="&quot;es Equilatero&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="Lado1=Lado2 OR Lado1=Lado3 OR Lado2=Lado3">
+                                <then>
+                                    <output expression="&quot;es isosceles&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;es escaleno&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </then>
+                <else>
+                    <output expression="&quot;triangulo invalido&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

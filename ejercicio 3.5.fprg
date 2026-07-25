@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ejercicio 3.5"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-24 06:09:23 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTI0OzA1OjM1OjEyIHAuwqBtLjszMzEw"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTI0OzA2OjA5OjIzIHAuwqBtLjsxOzM0MjI="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="frase" type="String" array="False" size=""/>
+            <output expression="&quot;Ingrese una palabra o frase&quot;" newline="True"/>
+            <input variable="frase"/>
+            <output expression="&quot;Vocales: &quot; &amp; ContarVocales(frase)" newline="True"/>
+            <output expression="&quot;Palabras: &quot; &amp; ContarPalabras(frase)" newline="True"/>
+            <output expression="&quot;Invertida: &quot; &amp; InvertirCadena(frase)" newline="True"/>
+            <output expression="&quot;&#191;Es pal&#237;ndromo?: &quot; &amp; EsPalindromo(frase)" newline="True"/>
+        </body>
+    </function>
+    <function name="ContarPalabras" type="Integer" variable="palabras">
+        <parameters>
+            <parameter name="texto" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="palabras" type="Integer" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <if expression="Len(texto)==0">
+                <then>
+                    <assign variable="palabras" expression="0"/>
+                </then>
+                <else>
+                    <assign variable="palabras" expression="1"/>
+                    <for variable="i" start="0" end="Len(texto)-1" direction="inc" step="1">
+                        <if expression="Char(texto, i) == &quot; &quot;">
+                            <then>
+                                <assign variable="palabras" expression="palabras+1"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </for>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="ContarVocales" type="Integer" variable="cant">
+        <parameters>
+            <parameter name="texto" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i, cant" type="Integer" array="False" size=""/>
+            <declare name="letra" type="String" array="False" size=""/>
+            <assign variable="cant" expression="0"/>
+            <for variable="i" start="0" end="Len(texto)-1" direction="inc" step="1">
+                <assign variable="letra" expression="char(texto,i)"/>
+                <if expression="letra == &quot;a&quot; || letra == &quot;e&quot; || letra == &quot;i&quot; || letra == &quot;o&quot; || letra == &quot;u&quot; || letra == &quot;A&quot; || letra == &quot;E&quot; || letra == &quot;I&quot; || letra == &quot;O&quot; || letra == &quot;U&quot;">
+                    <then>
+                        <assign variable="cant" expression="cant + 1"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+    <function name="esPalindromo" type="Boolean" variable="resultado">
+        <parameters>
+            <parameter name="texto" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="resultado" type="Boolean" array="False" size=""/>
+            <declare name="reves" type="String" array="False" size=""/>
+            <assign variable="reves" expression="invertirCadena(texto)"/>
+            <if expression="texto==reves">
+                <then>
+                    <assign variable="resultado" expression="true"/>
+                </then>
+                <else>
+                    <assign variable="resultado" expression="false"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="InvertirCadena" type="String" variable="cadenaInvertida">
+        <parameters>
+            <parameter name="texto" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="cadenaInvertida" type="String" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <assign variable="cadenaInvertida" expression="&quot;&quot;"/>
+            <for variable="i" start="Len(texto)-1" end="0" direction="dec" step="1">
+                <assign variable="cadenaInvertida" expression="cadenaInvertida &amp;char(texto,i)"/>
+            </for>
+        </body>
+    </function>
+</flowgorithm>

@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ejercicio 3.1"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-23 10:24:25 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzA5OjQ3OjA1IHAuwqBtLjszMzE4"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzA5OjUyOjAxIHAuwqBtLjsxO0xlbm92bztERVNLVE9QLVRHTUY3TUM7MjAyNi0wNy0yMzswOToyMToxMCBwLsKgbS47Njc4Mw=="/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzEwOjI0OjI1IHAuwqBtLjsxOzM0MTU="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="n, base, exp" type="Integer" array="False" size=""/>
+            <output expression="&quot;Ingrese n:&quot;" newline="True"/>
+            <input variable="n"/>
+            <output expression="&quot;Factorial:&quot; &amp; Factorial(n)" newline="True"/>
+            <output expression="&quot;&#191;Es primo?:&quot; &amp; esPrimo(n)" newline="True"/>
+            <output expression="&quot;&#191;Es par?:&quot; &amp; esPar(n)" newline="True"/>
+            <output expression="&quot;ingrese la base&quot;" newline="True"/>
+            <input variable="base"/>
+            <output expression="&quot;ingrese el exponente&quot;" newline="True"/>
+            <input variable="exp"/>
+            <output expression="&quot;Potencia:&quot; &amp; Potencia(base,exp)" newline="True"/>
+        </body>
+    </function>
+    <function name="esPar" type="Boolean" variable="resultado">
+        <parameters>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="resultado" type="Boolean" array="False" size=""/>
+            <if expression="n%2==0">
+                <then>
+                    <assign variable="resultado" expression="true"/>
+                </then>
+                <else>
+                    <assign variable="resultado" expression="false"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="Factorial" type="Integer" variable="fact">
+        <parameters>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="fact, i" type="Integer" array="False" size=""/>
+            <assign variable="fact" expression="1"/>
+            <for variable="i" start="1" end="n" direction="inc" step="1">
+                <assign variable="fact" expression="fact*i"/>
+            </for>
+        </body>
+    </function>
+    <function name="Potencia" type="Integer" variable="acumulador">
+        <parameters>
+            <parameter name="Base" type="Integer" array="False"/>
+            <parameter name="exp" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="acumulador, i" type="Integer" array="False" size=""/>
+            <assign variable="acumulador" expression="1"/>
+            <for variable="i" start="1" end="exp" direction="inc" step="1">
+                <assign variable="acumulador" expression="acumulador*base"/>
+            </for>
+        </body>
+    </function>
+    <function name="esPrimo" type="Boolean" variable="primo">
+        <parameters>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i, divisores" type="Integer" array="False" size=""/>
+            <declare name="primo" type="Boolean" array="False" size=""/>
+            <assign variable="divisores" expression="0"/>
+            <for variable="i" start="1" end="n" direction="inc" step="1">
+                <if expression="n%i==0">
+                    <then>
+                        <assign variable="divisores" expression="divisores+1"/>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="divisores==2">
+                    <then>
+                        <assign variable="primo" expression="true"/>
+                    </then>
+                    <else>
+                        <assign variable="primo" expression="false"/>
+                    </else>
+                </if>
+            </for>
+        </body>
+    </function>
+</flowgorithm>

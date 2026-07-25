@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ejercicio 2.7"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-23 08:39:44 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzA4OjAxOjQ2IHAuwqBtLjszMzEy"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzA4OjA2OjA5IHAuwqBtLjsxO0xlbm92bztERVNLVE9QLVRHTUY3TUM7MjAyNi0wNy0yMTswOToyMzozNyBwLsKgbS47ZWplcmNpY2lvMS41LmZwcmc7ODQyMw=="/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzA4OjM5OjQ0IHAuwqBtLjsxOzM0Mjk="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Opcion" type="Integer" array="False" size=""/>
+            <declare name="Num1, Num2, Resultado" type="Real" array="False" size=""/>
+            <do expression="Opcion&lt;&gt;6">
+                <output expression="&quot;==MENU==&quot;" newline="True"/>
+                <output expression="&quot;1. Sumar&quot;" newline="True"/>
+                <output expression="&quot;2. Restar&quot;" newline="True"/>
+                <output expression="&quot;3. Multiplicar&quot;" newline="True"/>
+                <output expression="&quot;4. Dividir&quot;" newline="True"/>
+                <output expression="&quot;5. Potencia&quot;" newline="True"/>
+                <output expression="&quot;&#180;6. Salir&quot;" newline="True"/>
+                <output expression="&quot;Seleccione una opcion:&quot;" newline="True"/>
+                <input variable="Opcion"/>
+                <if expression="Opcion=1">
+                    <then>
+                        <output expression="&quot;Ingrese Numero&quot;" newline="True"/>
+                        <input variable="Num1"/>
+                        <output expression="&quot;Ingrese Numero&quot;" newline="True"/>
+                        <input variable="Num2"/>
+                        <assign variable="Resultado" expression="Num1+Num2"/>
+                        <output expression="Resultado" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="Opcion=2">
+                            <then>
+                                <output expression="&quot;Ingrese Numero&quot;" newline="True"/>
+                                <input variable="Num1"/>
+                                <output expression="&quot;Ingrese Numero&quot;" newline="True"/>
+                                <input variable="Num2"/>
+                                <assign variable="Resultado" expression="Num1-Num2"/>
+                                <output expression="Resultado" newline="True"/>
+                            </then>
+                            <else>
+                                <if expression="Opcion=3">
+                                    <then>
+                                        <output expression="&quot;Ingrese Numero&quot;" newline="True"/>
+                                        <input variable="Num1"/>
+                                        <output expression="&quot;Ingrese Numero&quot;" newline="True"/>
+                                        <input variable="Num2"/>
+                                        <assign variable="Resultado" expression="Num1*Num2"/>
+                                        <output expression="Resultado" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <if expression="Opcion=4">
+                                            <then>
+                                                <output expression="&quot;Ingrese Numero&quot;" newline="True"/>
+                                                <input variable="Num1"/>
+                                                <output expression="&quot;Ingrese Numero&quot;" newline="True"/>
+                                                <input variable="Num2"/>
+                                                <if expression="Num2=0">
+                                                    <then>
+                                                        <output expression="&quot;No se puede dividir entre cero&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <assign variable="Resultado" expression="Num1/Num2"/>
+                                                    </else>
+                                                </if>
+                                                <output expression="Resultado" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <if expression="Opcion=5">
+                                                    <then>
+                                                        <output expression="&quot;Ingrese Numero&quot;" newline="True"/>
+                                                        <input variable="Num1"/>
+                                                        <output expression="&quot;Ingrese Numero&quot;" newline="True"/>
+                                                        <input variable="Num2"/>
+                                                        <assign variable="Resultado" expression="Num1^Num2"/>
+                                                        <output expression="Resultado" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <if expression="Opcion=6">
+                                                            <then/>
+                                                            <else>
+                                                                <output expression="&quot;Opcion invalida&quot;" newline="True"/>
+                                                            </else>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </do>
+        </body>
+    </function>
+</flowgorithm>

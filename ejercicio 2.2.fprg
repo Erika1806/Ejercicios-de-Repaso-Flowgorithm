@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ejercicio 2.2"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-21 11:31:47 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIxOzExOjE5OjA5IHAuwqBtLjszMzEy"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIxOzExOjMxOjQ3IHAuwqBtLjsxOzM0MTY="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Promedio" type="Real" array="False" size=""/>
+            <declare name="Numero, Suma, Positivos, Negativos, Cantidad" type="Integer" array="False" size=""/>
+            <assign variable="Suma" expression="0"/>
+            <assign variable="Positivos" expression="0"/>
+            <assign variable="Negativos" expression="0"/>
+            <assign variable="Cantidad" expression="0"/>
+            <output expression="&quot;Ingrese un numero(-1 para terminar):&quot;" newline="True"/>
+            <input variable="Numero"/>
+            <while expression="Numero&lt;&gt;-1">
+                <assign variable="Suma" expression="Suma+Numero"/>
+                <assign variable="Cantidad" expression="Cantidad+1"/>
+                <if expression="Numero&gt;=0">
+                    <then>
+                        <assign variable="Positivos" expression="Positivos+1"/>
+                    </then>
+                    <else>
+                        <assign variable="Negativos" expression="Negativos+1"/>
+                    </else>
+                </if>
+                <output expression="&quot;Ingrese otro Numero (-1 para terminar):&quot;" newline="True"/>
+                <input variable="Numero"/>
+            </while>
+            <if expression="Cantidad&gt;0">
+                <then>
+                    <assign variable="Promedio" expression="Suma/Cantidad"/>
+                </then>
+                <else>
+                    <assign variable="Promedio" expression="0"/>
+                </else>
+            </if>
+            <output expression="&quot;Suma total:&quot; &amp; Suma" newline="True"/>
+            <output expression="&quot;Cantidad de positivos:&quot; &amp; Positivos" newline="True"/>
+            <output expression="&quot;Cantidad de negativos:&quot; &amp; Negativos" newline="True"/>
+            <output expression="&quot;Promedio:&quot; &amp; Promedio" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

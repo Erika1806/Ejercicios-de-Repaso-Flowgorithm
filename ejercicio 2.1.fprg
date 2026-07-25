@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ejercicio 2.1"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-21 11:18:58 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIxOzExOjExOjI5IHAuwqBtLjszMzA2"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIxOzExOjE4OjU4IHAuwqBtLjsxOzM0MjM="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Numero, i, Resultado" type="Integer" array="False" size=""/>
+            <output expression="&quot;Ingrese un numero entero&quot;" newline="True"/>
+            <input variable="Numero"/>
+            <for variable="i" start="1" end="12" direction="inc" step="1">
+                <assign variable="Resultado" expression="Numero*i"/>
+                <output expression="Numero &amp; &quot; x &quot;&amp; i &amp;&quot; = &quot;&amp; Resultado" newline="True"/>
+            </for>
+        </body>
+    </function>
+</flowgorithm>

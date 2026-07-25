@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ejercicio 3.4"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-24 05:35:09 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzExOjExOjI2IHAuwqBtLjszMzA1"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTI0OzA1OjM1OjA5IHAuwqBtLjsyOzM0MjU="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="ListaOriginal" type="Integer" array="True" size="8"/>
+            <declare name="i, numerobuscado, resultadobusqueda" type="Integer" array="False" size=""/>
+            <for variable="i" start="0" end="7" direction="inc" step="1">
+                <output expression="&quot;digite un numero&quot;" newline="True"/>
+                <input variable="ListaOriginal[i]"/>
+            </for>
+            <output expression="&quot;Ingrese el n&#250;mero que desea buscar en la lista:&quot;" newline="True"/>
+            <input variable="numerobuscado"/>
+            <assign variable="resultadobusqueda" expression="buscar(ListaOriginal,numerobuscado)"/>
+            <output expression="&quot;Resultado de la primera coincidencia (&#205;ndice o -1): &quot; &amp; resultadoBusqueda" newline="True"/>
+            <call expression="buscarTodos(ListaOriginal, numeroBuscado)"/>
+        </body>
+    </function>
+    <function name="buscar" type="Integer" variable="posicion">
+        <parameters>
+            <parameter name="lista" type="Integer" array="True"/>
+            <parameter name="valor" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="posicion" type="Integer" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <assign variable="posicion" expression="-1"/>
+            <for variable="i" start="0" end="7" direction="inc" step="1">
+                <if expression="lista[i] == valor">
+                    <then>
+                        <assign variable="posicion" expression="1"/>
+                        <assign variable="i" expression="7"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+    <function name="buscarTodos" type="None" variable="">
+        <parameters>
+            <parameter name="lista" type="Integer" array="True"/>
+            <parameter name="valor" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i, coincidencias" type="Integer" array="False" size=""/>
+            <assign variable="coincidencias" expression="0"/>
+            <for variable="i" start="0" end="7" direction="inc" step="1">
+                <if expression="lista[i] == valor">
+                    <then>
+                        <output expression="&quot;Valor encontrado en la posici&#243;n: &quot; &amp; i" newline="True"/>
+                        <assign variable="coincidencias" expression="coincidencias+1"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <if expression="coincidencias==0">
+                <then>
+                    <output expression="&quot;El valor no se encuentra en la lista.&quot;" newline="True"/>
+                </then>
+                <else/>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

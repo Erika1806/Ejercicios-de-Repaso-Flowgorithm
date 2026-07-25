@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ejercicio 3.6"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-24 07:08:36 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTI0OzA2OjA5OjI3IHAuwqBtLjszMzE4"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTI0OzA3OjA4OjM2IHAuwqBtLjsxOzM0MjY="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="masFrecuente, PalabraLarga" type="Integer" array="False" size=""/>
+            <declare name="frase" type="String" array="False" size=""/>
+            <output expression="&quot;ingrese la frase&quot;" newline="True"/>
+            <input variable="frase"/>
+            <call expression="mostrarfrecuencias(frase)"/>
+            <output expression="&quot;La letra m&#225;s frecuente es: &quot; &amp; letramasfrecuente(frase)" newline="True"/>
+            <output expression="&quot;La palabra m&#225;s larga es: &quot; &amp; palabramaslarga(frase)" newline="True"/>
+        </body>
+    </function>
+    <function name="Letramasfrecuente" type="String" variable="letramayor">
+        <parameters>
+            <parameter name="texto" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="letramayor" type="String" array="False" size=""/>
+            <declare name="frecuencias" type="Integer" array="True" size="26"/>
+            <declare name="i, j, posAbecedario, maxContador" type="Integer" array="False" size=""/>
+            <declare name="abecedario, caracterActual" type="String" array="False" size=""/>
+            <assign variable="abecedario" expression="&quot;abcdefghijklmnopqrstuvwxyz&quot;"/>
+            <assign variable="maxContador" expression="0"/>
+            <assign variable="letraMayor" expression="&quot;&quot;"/>
+            <for variable="i" start="0" end="25" direction="inc" step="1">
+                <assign variable="frecuencias[i]" expression="0"/>
+            </for>
+            <for variable="i" start="0" end="Len(texto)-1" direction="inc" step="1">
+                <assign variable="caracterActual" expression="char(texto,i)"/>
+                <for variable="j" start="0" end="25" direction="inc" step="1">
+                    <if expression="caracterActual == Char(abecedario, j)">
+                        <then>
+                            <assign variable="frecuencias[j]" expression="frecuencias[j] + 1"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </for>
+            <for variable="i" start="0" end="25" direction="inc" step="1">
+                <if expression="frecuencias[i] &gt; maxContador">
+                    <then>
+                        <assign variable="maxContador" expression="frecuencias[i]"/>
+                        <assign variable="letraMayor" expression="char(abecedario,i)"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+    <function name="mostrarfrecuencias" type="None" variable="">
+        <parameters>
+            <parameter name="texto" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="frecuencias" type="Integer" array="True" size="26"/>
+            <declare name="i, j" type="Integer" array="False" size=""/>
+            <declare name="abecedario, caracterActual" type="String" array="False" size=""/>
+            <assign variable="abecedario" expression="&quot;abcdefghijklmnopqrstuvwxyz&quot;"/>
+            <for variable="i" start="0" end="25" direction="inc" step="1">
+                <assign variable="frecuencias[i]" expression="0"/>
+            </for>
+            <for variable="i" start="0" end="Len(texto)-1" direction="inc" step="1">
+                <assign variable="caracterActual" expression="char(texto,i)"/>
+                <for variable="j" start="0" end="25" direction="inc" step="1">
+                    <if expression="caracterActual == Char(abecedario, j)">
+                        <then>
+                            <assign variable="frecuencias[j]" expression="frecuencias[j]+1"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </for>
+            <for variable="i" start="0" end="25" direction="inc" step="1">
+                <if expression="frecuencias[i] &gt; 0">
+                    <then>
+                        <output expression="&quot;Letra &quot; &amp; Char(abecedario, i) &amp; &quot;: &quot; &amp; frecuencias[i]" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+    <function name="palabramaslarga" type="String" variable="masLarga">
+        <parameters>
+            <parameter name="texto" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="masLarga" type="String" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="PalabraActual, letra" type="String" array="False" size=""/>
+            <assign variable="masLarga" expression="&quot;&quot;"/>
+            <assign variable="palabraActual" expression="&quot;&quot;"/>
+            <for variable="i" start="0" end="Len(texto)-1" direction="inc" step="1">
+                <assign variable="letra" expression="char(texto,i)"/>
+                <if expression="letra==&quot; &quot;">
+                    <then>
+                        <if expression="Len(palabraActual) &gt; Len(masLarga)">
+                            <then>
+                                <assign variable="masLarga" expression="palabraActual"/>
+                            </then>
+                            <else/>
+                        </if>
+                        <assign variable="palabraActual" expression="&quot;&quot;"/>
+                    </then>
+                    <else>
+                        <assign variable="palabraActual" expression="palabraActual &amp; letra"/>
+                    </else>
+                </if>
+            </for>
+            <if expression="Len(palabraActual) &gt; Len(masLarga)">
+                <then>
+                    <assign variable="masLarga" expression="palabraActual"/>
+                </then>
+                <else/>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

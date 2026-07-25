@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ejercicio 2.6"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-23 07:44:02 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzA3OjIxOjAwIHAuwqBtLjszMzAz"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzA3OjQ0OjAyIHAuwqBtLjsxOzM0MTg="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Numero, Intento, Contador" type="Integer" array="False" size=""/>
+            <assign variable="Contador" expression="0"/>
+            <assign variable="Numero" expression="Random(100)+1"/>
+            <do expression="Intento&lt;&gt;Numero">
+                <output expression="&quot;Ingrese un numero entre 1 y 100&quot;" newline="True"/>
+                <input variable="Intento"/>
+                <assign variable="Contador" expression="Contador+1"/>
+                <if expression="Intento&gt;Numero">
+                    <then>
+                        <output expression="&quot;Muy Alto&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="Intento&lt;Numero">
+                            <then>
+                                <output expression="&quot;Muy bajo&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Correcto&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </do>
+            <output expression="&quot;Intentos:&quot; &amp; Contador" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

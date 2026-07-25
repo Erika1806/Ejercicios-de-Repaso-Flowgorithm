@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ejercicio1.1"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-21 06:43:35 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIxOzA2OjM3OjAyIHAuwqBtLjszMzA5"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIxOzA2OjQzOjM1IHAuwqBtLjsxOzM0MjA="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Metros, Centimetros, Kilometros, Millas" type="Integer" array="False" size=""/>
+            <output expression="&quot;Ingrese el valor en Kilometros&quot;" newline="True"/>
+            <input variable="Kilometros"/>
+            <assign variable="Metros" expression="Kilometros*1000"/>
+            <assign variable="Centimetros" expression="Kilometros*100000"/>
+            <assign variable="Millas" expression="Kilometros*0.621371"/>
+            <output expression="&quot;Metros&quot; &amp;  Metros" newline="True"/>
+            <output expression="&quot;Centimetros&quot; &amp; Centimetros" newline="True"/>
+            <output expression="&quot;Millas&quot; &amp;  Millas" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

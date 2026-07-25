@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="PromedioConValidacion_v45"/>
+        <attribute name="authors" value="fabian rincon"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-23 08:46:12 p.&#160;m."/>
+        <attribute name="created" value="ZmFiaWFuIHJpbmNvbjtERVNLVE9QLUtEOUszUkw7MjAyNi0wNy0yMjswOTozMTo1MyBwLm0uOzM3OTk="/>
+        <attribute name="edited" value="ZmFiaWFuIHJpbmNvbjtERVNLVE9QLUtEOUszUkw7MjAyNi0wNy0yMzsxMDo0Mzo0NSBhLm0uOzQ7Mzg5Mg=="/>
+        <attribute name="edited" value="cmluY287Q0FSTE9UQTsyMDI2LTA3LTIzOzA4OjIzOjA4IHAu4oCvbS47MTsxMDg0Nw=="/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzA4OjQ2OjEyIHAuwqBtLjsxOzM0MjI="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="pausa" type="String" array="False" size=""/>
+            <declare name="Calificaci&#243;n" type="Real" array="False" size=""/>
+            <declare name="suma" type="Real" array="False" size=""/>
+            <assign variable="suma" expression="0"/>
+            <declare name="promedio" type="Real" array="False" size=""/>
+            <declare name="mayor" type="Real" array="False" size=""/>
+            <declare name="menor" type="Real" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <for variable="i" start="1" end="5" direction="inc" step="1">
+                <do expression="(Calificaci&#243;n &lt; 0 OR Calificaci&#243;n &gt; 100)">
+                    <output expression="&quot;Ingrese la calificaci&#243;n &quot;&amp; i &amp; &quot; (entre 0 y 100)&quot;" newline="True"/>
+                    <input variable="Calificaci&#243;n"/>
+                </do>
+                <if expression="i=1">
+                    <then>
+                        <assign variable="menor" expression="Calificaci&#243;n"/>
+                        <assign variable="mayor" expression="Calificaci&#243;n"/>
+                    </then>
+                    <else>
+                        <if expression="Calificaci&#243;n &gt; mayor">
+                            <then>
+                                <assign variable="mayor" expression="Calificaci&#243;n"/>
+                            </then>
+                            <else/>
+                        </if>
+                        <if expression="Calificaci&#243;n &lt; menor">
+                            <then>
+                                <assign variable="menor" expression="Calificaci&#243;n"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </else>
+                </if>
+                <assign variable="suma" expression="suma+Calificaci&#243;n"/>
+            </for>
+            <assign variable="promedio" expression="suma/5"/>
+            <output expression="&quot;Promedio: &quot; &amp; promedio" newline="True"/>
+            <if expression="promedio&gt;=60">
+                <then>
+                    <output expression="&quot;APROB&#211;&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;REPROB&#211;&quot;" newline="True"/>
+                </else>
+            </if>
+            <output expression="&quot;Nota m&#225;s alta: &quot;&amp; mayor" newline="True"/>
+            <output expression="&quot;Nota m&#225;s baja: &quot;&amp; menor" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

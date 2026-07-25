@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ejercicio1.4"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-21 09:55:52 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIxOzA5OjIzOjM3IHAuwqBtLjszMzE1"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIxOzA5OjU1OjUyIHAuwqBtLjsyOzM0MjY="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Opcion" type="Integer" array="False" size=""/>
+            <declare name="Saldo, Monto" type="Real" array="False" size=""/>
+            <assign variable="Saldo" expression="2000000"/>
+            <output expression="&quot;=MENU=&quot;" newline="True"/>
+            <output expression="&quot;1.Consultar Saldo&quot;" newline="True"/>
+            <output expression="&quot;2.Consignar&quot;" newline="True"/>
+            <output expression="&quot;3.Retirar&quot;" newline="True"/>
+            <output expression="&quot;4. Salir&quot;" newline="True"/>
+            <input variable="Opcion"/>
+            <if expression="Opcion=1">
+                <then>
+                    <output expression="&quot;Saldo Actual:&quot; &amp; Saldo" newline="True"/>
+                </then>
+                <else>
+                    <if expression="Opcion=2">
+                        <then>
+                            <output expression="&quot;Digite el valor a consignar&quot;" newline="True"/>
+                            <input variable="Monto"/>
+                            <assign variable="Saldo" expression="Saldo+Monto"/>
+                            <output expression="&quot;Nuevo Saldo es:&quot; &amp; Saldo" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="Opcion=3">
+                                <then>
+                                    <output expression="&quot;Ingrese Valor a Retirar&quot;" newline="True"/>
+                                    <input variable="Monto"/>
+                                    <if expression="Monto&lt;=Saldo">
+                                        <then>
+                                            <assign variable="Saldo" expression="Saldo-Monto"/>
+                                            <output expression="&quot;Retiro Exitoso&quot;" newline="True"/>
+                                            <output expression="&quot;Nuevo Saldo&quot; &amp; Saldo" newline="True"/>
+                                        </then>
+                                        <else>
+                                            <output expression="&quot;Fondos Insuficientes&quot;" newline="True"/>
+                                        </else>
+                                    </if>
+                                </then>
+                                <else>
+                                    <if expression="Opcion=4">
+                                        <then>
+                                            <output expression="&quot;Gracias por el uso del cajero&quot;" newline="True"/>
+                                        </then>
+                                        <else>
+                                            <output expression="&quot;Opcion Invalida&quot;" newline="True"/>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

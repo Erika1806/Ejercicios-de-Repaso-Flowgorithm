@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ejercicio 3.2"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-23 10:41:18 p.&#160;m."/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzEwOjI0OjMwIHAuwqBtLjszMzAz"/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtVEdNRjdNQzsyMDI2LTA3LTIzOzEwOjQxOjE4IHAuwqBtLjsxOzM0MTY="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Lista" type="Integer" array="True" size="10"/>
+            <declare name="i, Mayor, Menor, Suma, Cantidad" type="Integer" array="False" size=""/>
+            <declare name="Promedio" type="Real" array="False" size=""/>
+            <for variable="i" start="0" end="9" direction="inc" step="1">
+                <output expression="&quot;ingrese el numero:&quot; &amp; i+1" newline="True"/>
+                <input variable="Lista[i]"/>
+            </for>
+            <assign variable="Suma" expression="0"/>
+            <assign variable="Mayor" expression="Lista[0]"/>
+            <assign variable="Menor" expression="Lista[0]"/>
+            <for variable="i" start="0" end="9" direction="inc" step="1">
+                <assign variable="Suma" expression="Suma + Lista[i]"/>
+                <if expression="Lista[i] &gt; Mayor">
+                    <then>
+                        <assign variable="Mayor" expression="Lista[i]"/>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="Lista[i] &lt; Menor">
+                    <then>
+                        <assign variable="Menor" expression="Lista[i]"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <assign variable="Promedio" expression="Suma/10"/>
+            <assign variable="Cantidad" expression="0"/>
+            <for variable="i" start="0" end="9" direction="inc" step="1">
+                <if expression="Lista[i] &gt; Promedio">
+                    <then>
+                        <assign variable="Cantidad" expression="Cantidad + 1"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <output expression="&quot;El n&#250;mero mayor es: &quot; &amp; Mayor" newline="True"/>
+            <output expression="&quot;El n&#250;mero menor es: &quot; &amp; Menor" newline="True"/>
+            <output expression="&quot;El promedio es: &quot; &amp; Promedio" newline="True"/>
+            <output expression="&quot;N&#250;meros que superan el promedio: &quot; &amp; Cantidad" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
